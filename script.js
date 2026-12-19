@@ -1,5 +1,6 @@
 // 1. grab the glass from the page
 glass = document.querySelector(".magnifying-glass")
+const candies = document.querySelectorAll(".object");
 
 // 2. remember where the glass is (x and y)
 let x = 0
@@ -27,7 +28,16 @@ document.onkeydown = function (event) {
     y = clamp(y, 0, 300)
     // d. move: put the glass at the new position
 
-    glass.style.left = x + "px"
-    glass.style.top = y + "px"
+    glass.style.left = x - 10 + "px";
+    glass.style.top = y - 10 + "px";
 
+    // e. check: is the glass on the website object?
+    // e. check
+    for (const candy of candies) {
+        if (x === candy.offsetLeft && y === candy.offsetTop) {
+            candy.classList.add("big");
+        } else {
+            candy.classList.remove("big")
+        }
+    }
 };
