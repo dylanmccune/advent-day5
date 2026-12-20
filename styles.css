@@ -54,6 +54,10 @@ body {
     max-height: 100%;
 }
 
+#map-drawer div {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+}
 
 #drawing-drawer img {
     max-height: 60%;
